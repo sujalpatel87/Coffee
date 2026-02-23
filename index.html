@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SP Café & Roastery ⭐ | Dark/Light Mode + Mobile Menu</title>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Motion One for animations -->
+    <script src="https://unpkg.com/motion@10.16.4/dist/motion.js"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Coffee Cup Animation -->
+    <div class="coffee-cup-container" id="coffeeCup">
+        <div class="coffee-cup">
+            <div class="coffee-steam">
+                <div class="steam-particle"></div>
+                <div class="steam-particle"></div>
+                <div class="steam-particle"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 1️⃣ Navbar Section -->
+    <header class="navbar">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html">SP Café<span> Roastery ⭐</span></a>
+            </div>
+            
+            <!-- Hamburger Menu Button -->
+            <button class="hamburger" id="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+            
+            <nav class="nav-menu" id="nav-menu">
+                <ul class="nav-links">
+                    <li><a href="#home" class="nav-link active">Home</a></li>
+                    <li><a href="menu.html" class="nav-link">Menu</a></li>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#payment" class="nav-link">Payment</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+
+            <!-- Theme Toggle Button -->
+            <button class="theme-toggle" id="themeToggle">
+                <i class="fas fa-sun"></i>
+                <i class="fas fa-moon"></i>
+            </button>
+
+            <!-- Cart Icon -->
+            <div class="cart-icon" id="cartIcon">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count" id="cartCount">0</span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- 2️⃣ Hero Banner Section -->
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h1 class="animate-text">Delicious Food, <span>Delivered Fresh</span></h1>
+                <p class="animate-text-delay">Experience the finest flavors crafted with passion and served with love in the heart of the city.</p>
+                <div class="hero-buttons">
+                    <a href="#menu" class="btn btn-primary">View Menu</a>
+                    <a href="#contact" class="btn btn-secondary">Book a Table</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3️⃣ Menu Cards Section with "Our Signature Dishes" -->
+        <section id="menu" class="menu-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Our Signature <span>Dishes</span></h2>
+                    <p>Hand-picked favorites that keep our customers coming back for more</p>
+                </div>
+                
+                <div class="menu-grid" id="menu-grid"></div>
+            </div>
+        </section>
+
+        <!-- 4️⃣ PAYMENT METHODS SECTION (NEW) -->
+        <section id="payment" class="payment-section">
+            <div class="container">
+                <div class="payment-header">
+                    <h2>Payment <span>Methods Accepted</span></h2>
+                    <p>Our restaurant supports multiple secure and convenient payment options to ensure a smooth checkout experience for customers. Both online and offline payment methods are clearly displayed to improve user trust and usability.</p>
+                </div>
+                
+                <div class="payment-grid" id="paymentGrid">
+                    <!-- Payment Method 1: Cash -->
+                    <div class="payment-card" data-method="cash" data-type="offline">
+                        <div class="payment-icon">
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                        <h3>Cash Payment</h3>
+                        <p>Pay directly at the restaurant counter or during delivery.</p>
+                        <div class="payment-badge">
+                            <i class="fas fa-check"></i> Selected
+                        </div>
+                    </div>
+                    
+                    <!-- Payment Method 2: Debit Card -->
+                    <div class="payment-card" data-method="debit" data-type="online">
+                        <div class="payment-icon">
+                            <i class="fas fa-credit-card"></i>
+                        </div>
+                        <h3>Debit Card</h3>
+                        <p>Accepted at POS machines (Visa, MasterCard, RuPay).</p>
+                        <div class="payment-badge">
+                            <i class="fas fa-check"></i> Selected
+                        </div>
+                    </div>
+                    
+                    <!-- Payment Method 3: Credit Card -->
+                    <div class="payment-card" data-method="credit" data-type="online">
+                        <div class="payment-icon">
+                            <i class="fas fa-credit-card"></i>
+                        </div>
+                        <h3>Credit Card</h3>
+                        <p>Secure card payments for dine-in and takeaway orders.</p>
+                        <div class="payment-badge">
+                            <i class="fas fa-check"></i> Selected
+                        </div>
+                    </div>
+                    
+                    <!-- Payment Method 4: UPI -->
+                    <div class="payment-card" data-method="upi" data-type="online">
+                        <div class="payment-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <h3>UPI Payments</h3>
+                        <p>Google Pay, PhonePe, Paytm, BHIM UPI supported.</p>
+                        <div class="payment-badge">
+                            <i class="fas fa-check"></i> Selected
+                        </div>
+                    </div>
+                    
+                    <!-- Payment Method 5: Net Banking -->
+                    <div class="payment-card" data-method="netbanking" data-type="online">
+                        <div class="payment-icon">
+                            <i class="fas fa-university"></i>
+                        </div>
+                        <h3>Net Banking</h3>
+                        <p>Available for online table booking or pre-orders.</p>
+                        <div class="payment-badge">
+                            <i class="fas fa-check"></i> Selected
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Payment Confirmation Message -->
+                <div id="paymentMessage" class="payment-message" style="display: none;">
+                    <i class="fas fa-check-circle"></i> You selected: <span id="selectedMethod">Cash Payment</span>
+                </div>
+                
+                <!-- Place Order Button -->
+                <div class="place-order-container">
+                    <button class="place-order-btn" id="placeOrderBtn" disabled>
+                        <i class="fas fa-shopping-bag"></i> Place Order
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4️⃣ HOME DELIVERY SECTION (NEW) -->
+        <section id="delivery" class="delivery-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Home <span>Delivery</span> Info</h2>
+                    <p>Fresh food delivered to your doorstep</p>
+                </div>
+                
+                <div class="delivery-grid">
+                    <!-- Delivery Areas -->
+                    <div class="delivery-card">
+                        <div class="delivery-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <h3>Delivery Areas</h3>
+                        <ul class="delivery-list">
+                            <li><i class="fas fa-check"></i> Downtown - Free Delivery</li>
+                            <li><i class="fas fa-check"></i> North Side - ₹20</li>
+                            <li><i class="fas fa-check"></i> South Side - ₹20</li>
+                            <li><i class="fas fa-check"></i> East End - ₹30</li>
+                            <li><i class="fas fa-check"></i> West End - ₹30</li>
+                            <li><i class="fas fa-check"></i> Suburbs - ₹50</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Delivery Timing -->
+                    <div class="delivery-card">
+                        <div class="delivery-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h3>Delivery Timing</h3>
+                        <ul class="delivery-timing">
+                            <li>
+                                <span class="day">Monday - Friday</span>
+                                <span class="time">11:00 AM - 10:00 PM</span>
+                            </li>
+                            <li>
+                                <span class="day">Saturday - Sunday</span>
+                                <span class="time">10:00 AM - 11:00 PM</span>
+                            </li>
+                            <li>
+                                <span class="day">Holidays</span>
+                                <span class="time">10:00 AM - 11:00 PM</span>
+                            </li>
+                        </ul>
+                        <p class="delivery-note"><i class="fas fa-info-circle"></i> Orders placed 30 mins before closing will be delivered next day</p>
+                    </div>
+                    
+                    <!-- Delivery Charges -->
+                    <div class="delivery-card">
+                        <div class="delivery-icon">
+                            <i class="fas fa-motorcycle"></i>
+                        </div>
+                        <h3>Delivery Charges</h3>
+                        <div class="charge-table">
+                            <div class="charge-row">
+                                <span>Orders above ₹300</span>
+                                <span class="charge-amount free">FREE</span>
+                            </div>
+                            <div class="charge-row">
+                                <span>Orders ₹200 - ₹300</span>
+                                <span class="charge-amount">₹20</span>
+                            </div>
+                            <div class="charge-row">
+                                <span>Orders below ₹200</span>
+                                <span class="charge-amount">₹40</span>
+                            </div>
+                            <div class="charge-row">
+                                <span>Express Delivery (30 mins)</span>
+                                <span class="charge-amount">₹50</span>
+                            </div>
+                        </div>
+                        <p class="delivery-note"><i class="fas fa-star"></i> Free delivery on first order!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5️⃣ About Us Section -->
+        <section id="about" class="about-section">
+            <div class="container">
+                <div class="about-grid">
+                    <div class="about-content">
+                        <h2>Our <span>Story</span></h2>
+                        <p class="lead">Serving the community since 2010</p>
+                        <p>What started as a small family recipe has grown into a beloved neighborhood spot where friends and families gather to enjoy great food and create memories.</p>
+                        
+                        <div class="features">
+                            <div class="feature">
+                                <i class="fas fa-leaf"></i>
+                                <h4>Fresh Ingredients</h4>
+                                <p>We source locally whenever possible</p>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-heart"></i>
+                                <h4>Made with Love</h4>
+                                <p>Every dish is prepared with care</p>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-clock"></i>
+                                <h4>Quick Service</h4>
+                                <p>Your time matters to us</p>
+                            </div>
+                        </div>
+                        
+                        <div class="mission">
+                            <h4>Our Mission</h4>
+                            <p>To provide an unforgettable dining experience through exceptional food, warm hospitality, and a welcoming atmosphere that feels like home.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="about-image">
+                        <div class="image-placeholder">
+                            <i class="fas fa-utensils"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6️⃣ Contact Section -->
+        <section id="contact" class="contact-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Get In <span>Touch</span></h2>
+                    <p>We'd love to hear from you. Visit us or reach out anytime!</p>
+                </div>
+                
+                <div class="contact-grid">
+                    <div class="contact-info">
+                        <div class="info-card">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <h3>Visit Us</h3>
+                            <p>123 Main Street<br>Downtown, City 12345</p>
+                        </div>
+                        
+                        <div class="info-card">
+                            <i class="fas fa-phone-alt"></i>
+                            <h3>Call Us</h3>
+                            <p>(555) 123-4567<br>(555) 987-6543</p>
+                        </div>
+                        
+                        <div class="info-card">
+                            <i class="fas fa-envelope"></i>
+                            <h3>Email Us</h3>
+                            <p>info@burgerandbrew.com<br>reservations@burgerandbrew.com</p>
+                        </div>
+                        
+                        <div class="info-card">
+                            <i class="fas fa-clock"></i>
+                            <h3>Opening Hours</h3>
+                            <p>Monday - Friday: 11am - 10pm<br>Saturday - Sunday: 10am - 11pm</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-form">
+                        <h3>Send a Message</h3>
+                        <form id="contactForm">
+                            <div class="form-group">
+                                <input type="text" id="name" placeholder="Your Name" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="email" id="email" placeholder="Your Email" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="text" id="subject" placeholder="Subject">
+                            </div>
+                            <div class="form-group">
+                                <textarea id="message" rows="5" placeholder="Your Message" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary" id="submitBtn">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 7️⃣ Footer Section -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <h3>Burger<span>&Brew</span></h3>
+                    <p>Your favorite neighborhood spot for delicious food, great coffee, and good times.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Yelp"><i class="fab fa-yelp"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="menu.html">Menu</a></li>
+                        <li><a href="#payment">Payment</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Popular Items</h4>
+                    <ul>
+                        <li><a href="#">Classic Burger</a></li>
+                        <li><a href="#">Margherita Pizza</a></li>
+                        <li><a href="#">Caesar Salad</a></li>
+                        <li><a href="#">French Fries</a></li>
+                        <li><a href="#">Milkshakes</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-newsletter">
+                    <h4>Stay Updated</h4>
+                    <p>Subscribe for special offers!</p>
+                    <form class="newsletter-form" id="newsletterForm">
+                        <input type="email" placeholder="Your Email" required>
+                        <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; <span id="currentYear"></span> Burger & Brew. All rights reserved. | Designed with <i class="fas fa-heart"></i> for food lovers</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 8️⃣ Cart Modal -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-content">
+            <span class="close-cart" id="closeCart">&times;</span>
+            <h2><i class="fas fa-shopping-cart"></i> Your Cart</h2>
+            
+            <div class="cart-items" id="cartItems">
+                <!-- Cart items will be dynamically added here -->
+            </div>
+            
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">$0.00</span>
+            </div>
+            
+            <button class="checkout-btn" id="checkoutBtn">
+                <i class="fas fa-lock"></i> Proceed to Checkout
+            </button>
+        </div>
+    </div>
+
+    <!-- 9️⃣ Payment Modal -->
+    <div class="payment-modal" id="paymentModal">
+        <div class="payment-content" id="paymentContent">
+            <span class="close-payment" id="closePayment">&times;</span>
+            
+            <!-- Payment Form -->
+            <div id="paymentForm">
+                <h2><i class="fas fa-credit-card"></i> Payment Details</h2>
+                
+                <div class="payment-methods">
+                    <div class="payment-method active" id="creditCard">
+                        <i class="fas fa-credit-card"></i>
+                        <span>Credit Card</span>
+                    </div>
+                    <div class="payment-method" id="debitCard">
+                        <i class="fas fa-credit-card"></i>
+                        <span>Debit Card</span>
+                    </div>
+                </div>
+                
+                <div class="card-details">
+                    <div class="form-group">
+                        <label>Card Number</label>
+                        <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Cardholder Name</label>
+                        <input type="text" id="cardName" placeholder="John Doe">
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Expiry Date</label>
+                            <input type="text" id="expiryDate" placeholder="MM/YY" maxlength="5">
+                        </div>
+                        <div class="form-group">
+                            <label>CVV</label>
+                            <input type="text" id="cvv" placeholder="123" maxlength="3">
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="pay-now-btn" id="payNowBtn">
+                    <i class="fas fa-lock"></i> Pay <span id="paymentAmount">$0.00</span>
+                </button>
+            </div>
+            
+            <!-- Payment Success -->
+            <div id="paymentSuccess" style="display: none;">
+                <div class="payment-success">
+                    <i class="fas fa-check-circle"></i>
+                    <h3>Payment Successful!</h3>
+                    <p>Thank you for your order. Your food will be ready soon.</p>
+                    <p>Order ID: <strong id="orderId"></strong></p>
+                    <button class="btn btn-success" id="continueShopping">Continue Shopping</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Code -->
+    <script src="js/script.js"></script>
+</body>
+</html>

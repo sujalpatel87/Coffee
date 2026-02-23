@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu | SP Café & Roastery ⭐</title>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="menu-css/style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html">SP Café<span> Roastery ⭐</span></a>
+            </div>
+            
+            <button class="hamburger" id="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+            
+            <nav class="nav-menu" id="nav-menu">
+                <ul class="nav-links">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="menu.html" class="nav-link active">Menu</a></li>
+                    <li><a href="index.html#about" class="nav-link">About</a></li>
+                    <li><a href="index.html#payment" class="nav-link">Payment</a></li>
+                    <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+
+            <!-- Theme Toggle Button -->
+            <button class="theme-toggle" id="themeToggle">
+                <i class="fas fa-sun"></i>
+                <i class="fas fa-moon"></i>
+            </button>
+
+            <div class="cart-icon" id="cartIcon">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count" id="cartCount">0</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Our <span>Menu</span></h1>
+            <p>Explore our delicious offerings crafted with love</p>
+            <div class="breadcrumb">
+                <a href="index.html">Home</a>
+                <span>›</span>
+                <span>Menu</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Page -->
+    <section class="menu-page">
+        <div class="container">
+            <div class="menu-layout">
+                <!-- Sidebar -->
+                <aside class="menu-sidebar">
+                    <!-- Search -->
+                    <div class="sidebar-section">
+                        <h3><i class="fas fa-search"></i> Search</h3>
+                        <div class="search-box">
+                            <input type="text" id="searchInput" placeholder="Search menu items...">
+                            <i class="fas fa-search"></i>
+                        </div>
+                    </div>
+
+                    <!-- Categories -->
+                    <div class="sidebar-section">
+                        <h3><i class="fas fa-list"></i> Categories</h3>
+                        <div class="category-list" id="categoryList">
+                            <div class="category-item active" data-category="all">
+                                <span class="cat-name"><i class="fas fa-th"></i> All Items</span>
+                                <span class="cat-count" id="count-all">0</span>
+                            </div>
+                            <div class="category-item" data-category="signature">
+                                <span class="cat-name"><i class="fas fa-star"></i> Signature Dishes</span>
+                                <span class="cat-count" id="count-signature">0</span>
+                            </div>
+                            <div class="category-item" data-category="light-bites">
+                                <span class="cat-name"><i class="fas fa-cookie"></i> Light Bites</span>
+                                <span class="cat-count" id="count-light-bites">0</span>
+                            </div>
+                            <div class="category-item" data-category="fried-snacks">
+                                <span class="cat-name"><i class="fas fa-utensils"></i> Fried Snacks</span>
+                                <span class="cat-count" id="count-fried-snacks">0</span>
+                            </div>
+                            <div class="category-item" data-category="bakery">
+                                <span class="cat-name"><i class="fas fa-bread-slice"></i> Bakery</span>
+                                <span class="cat-count" id="count-bakery">0</span>
+                            </div>
+                            <div class="category-item" data-category="cafe-specials">
+                                <span class="cat-name"><i class="fas fa-mug-hot"></i> Café Specials</span>
+                                <span class="cat-count" id="count-cafe-specials">0</span>
+                            </div>
+                            <div class="category-item" data-category="sweet-snacks">
+                                <span class="cat-name"><i class="fas fa-birthday-cake"></i> Sweet Snacks</span>
+                                <span class="cat-count" id="count-sweet-snacks">0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Price Range -->
+                    <div class="sidebar-section">
+                        <h3><i class="fas fa-filter"></i> Price Range</h3>
+                        <div class="price-range">
+                            <input type="range" id="priceRange" min="0" max="200" step="10" value="200">
+                            <div class="price-value">Up to ₹<span id="priceValue">200</span></div>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Menu Content -->
+                <main class="menu-content">
+                    <div class="menu-content-header">
+                        <span class="results-count" id="resultsCount">Showing 0 items</span>
+                        <div class="sort-options">
+                            <label>Sort by:</label>
+                            <select id="sortSelect">
+                                <option value="default">Default</option>
+                                <option value="price-low">Price: Low to High</option>
+                                <option value="price-high">Price: High to Low</option>
+                                <option value="name">Name: A-Z</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="menu-grid" id="menuGrid">
+                        <!-- Menu items will be dynamically loaded here -->
+                    </div>
+
+                    <!-- No Results -->
+                    <div class="no-results" id="noResults" style="display: none;">
+                        <i class="fas fa-search"></i>
+                        <h3>No items found</h3>
+                        <p>Try adjusting your search or filter criteria</p>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Modal -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-content">
+            <span class="close-cart" id="closeCart">&times;</span>
+            <h2><i class="fas fa-shopping-cart"></i> Your Cart</h2>
+            
+            <div class="cart-items" id="cartItems">
+                <!-- Cart items will be dynamically added here -->
+            </div>
+            
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">₹0.00</span>
+            </div>
+            
+            <button class="checkout-btn" id="checkoutBtn">
+                <i class="fas fa-lock"></i> Proceed to Checkout
+            </button>
+        </div>
+    </div>
+
+    <!-- Coffee Customization Modal -->
+    <div class="coffee-modal" id="coffeeModal">
+        <div class="coffee-modal-content">
+            <button class="close-coffee-modal" id="closeCoffeeModal">&times;</button>
+            
+            <div class="coffee-modal-header">
+                <h2>Customize Your Coffee</h2>
+                <p>Choose your perfect blend</p>
+            </div>
+            
+            <div class="coffee-customization">
+                <!-- Size Selection -->
+                <div class="customization-group">
+                    <h3><i class="fas fa-coffee"></i> Size</h3>
+                    <div class="option-grid" id="sizeOptions">
+                        <div class="option-item selected" data-type="size" data-value="small" data-price="0">
+                            <div class="option-name">Small</div>
+                            <div class="option-price">₹120</div>
+                        </div>
+                        <div class="option-item" data-type="size" data-value="medium" data-price="20">
+                            <div class="option-name">Medium</div>
+                            <div class="option-price">+₹20</div>
+                        </div>
+                        <div class="option-item" data-type="size" data-value="large" data-price="40">
+                            <div class="option-name">Large</div>
+                            <div class="option-price">+₹40</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Milk Selection -->
+                <div class="customization-group">
+                    <h3><i class="fas fa-glass-whiskey"></i> Milk</h3>
+                    <div class="option-grid" id="milkOptions">
+                        <div class="option-item selected" data-type="milk" data-value="regular" data-price="0">
+                            <div class="option-name">Regular</div>
+                            <div class="option-price">₹0</div>
+                        </div>
+                        <div class="option-item" data-type="milk" data-value="oat" data-price="30">
+                            <div class="option-name">Oat Milk</div>
+                            <div class="option-price">+₹30</div>
+                        </div>
+                        <div class="option-item" data-type="milk" data-value="almond" data-price="25">
+                            <div class="option-name">Almond</div>
+                            <div class="option-price">+₹25</div>
+                        </div>
+                        <div class="option-item" data-type="milk" data-value="soy" data-price="20">
+                            <div class="option-name">Soy Milk</div>
+                            <div class="option-price">+₹20</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Sweetness Selection -->
+                <div class="customization-group">
+                    <h3><i class="fas fa-candy-cane"></i> Sweetness</h3>
+                    <div class="option-grid" id="sweetnessOptions">
+                        <div class="option-item" data-type="sweetness" data-value="none" data-price="0">
+                            <div class="option-name">No Sugar</div>
+                            <div class="option-price">₹0</div>
+                        </div>
+                        <div class="option-item" data-type="sweetness" data-value="less" data-price="0">
+                            <div class="option-name">Less Sugar</div>
+                            <div class="option-price">₹0</div>
+                        </div>
+                        <div class="option-item selected" data-type="sweetness" data-value="normal" data-price="0">
+                            <div class="option-name">Normal</div>
+                            <div class="option-price">₹0</div>
+                        </div>
+                        <div class="option-item" data-type="sweetness" data-value="extra" data-price="10">
+                            <div class="option-name">Extra Sweet</div>
+                            <div class="option-price">+₹10</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="coffee-modal-footer">
+                <div class="coffee-total">
+                    <span>Total:</span>
+                    <span id="coffeeTotalPrice">₹120</span>
+                </div>
+                <div class="coffee-buttons">
+                    <button class="coffee-btn coffee-btn-cancel" id="cancelCoffee">Cancel</button>
+                    <button class="coffee-btn coffee-btn-add" id="addCoffeeToCart">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <h3>SP Café<span> Roastery</span></h3>
+                    <p>Your favorite neighborhood spot for delicious food, great coffee, and good times.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="menu.html">Menu</a></li>
+                        <li><a href="index.html#about">About Us</a></li>
+                        <li><a href="index.html#contact">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Popular Items</h4>
+                    <ul>
+                        <li><a href="#">Classic Cheeseburger</a></li>
+                        <li><a href="#">Margherita Pizza</a></li>
+                        <li><a href="#">Caesar Salad</a></li>
+                        <li><a href="#">French Fries</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Contact Info</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Main Street</li>
+                        <li><i class="fas fa-phone"></i> (555) 123-4567</li>
+                        <li><i class="fas fa-envelope"></i> info@spcafe.com</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; <span id="currentYear"></span> SP Café & Roastery. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom JavaScript -->
+    <script src="menu-js/script.js"></script>
+</body>
+</html>
